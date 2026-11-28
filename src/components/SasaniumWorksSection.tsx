@@ -241,7 +241,7 @@ export function SasaniumWorksSection() {
       id="works"
       ref={sectionRef}
       aria-label="Selected Projects"
-      className="relative z-10 w-full border-t border-white/10 bg-[#0B1021] text-[#f0f2f0]"
+      className="relative z-10 w-full overflow-x-clip border-t border-white/10 bg-[#0B1021] text-[#f0f2f0]"
     >
       {/* Top Bar inside Works */}
       <div className="mx-auto grid max-w-7xl grid-cols-2 items-center gap-3 px-5 pb-6 pt-10 sm:px-12 sm:pb-8 sm:pt-14 md:grid-cols-3 lg:px-16">

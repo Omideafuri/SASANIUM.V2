@@ -10,7 +10,7 @@ export function SasaniumIntroSection() {
   return (
     <section
       aria-label={hero.name}
-      className="relative z-10 border-t border-white/10 bg-[#0B1021] py-20 sm:py-28 pl-6 sm:pl-14 pr-14"
+      className="relative z-10 border-t border-white/10 bg-[#0B1021] py-16 sm:py-28 px-5 sm:pl-14 sm:pr-14"
     >
       <div className="mx-auto max-w-7xl">
         <div className="max-w-2xl">

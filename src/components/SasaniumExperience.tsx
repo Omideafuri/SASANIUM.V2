@@ -217,13 +217,13 @@ export function SasaniumExperience() {
         {/* STAGE -1 (0% - 7%): Portrait Bust + Scroll-driven old typewriter "SASANIUM" on the left */}
         <div
           aria-hidden={!isPortrait}
-          className={`pointer-events-none absolute inset-0 z-20 flex items-center pl-6 sm:pl-14 transition-opacity duration-500 ${
+          className={`pointer-events-none absolute inset-0 z-20 flex items-center pl-4 sm:pl-14 transition-opacity duration-500 ${
             !isPreloading && isPortrait ? "opacity-100" : "opacity-0"
           }`}
         >
           <h1
             aria-label="SASANIUM"
-            className="font-mono text-3xl sm:text-5xl md:text-6xl font-normal tracking-[0.06em] text-[#f0f2f0]"
+            className="font-mono text-2xl sm:text-5xl md:text-6xl font-normal tracking-[0.06em] text-[#f0f2f0]"
           >
             <span>{sasaniumTyped}</span>
             <span
@@ -255,19 +255,19 @@ export function SasaniumExperience() {
         {/* STAGE 1 (7% - 20%): Persian Bull-Capital Column on Right + Sasanium Intro on Left */}
         <section
           aria-hidden={!isIntro}
-          className={`absolute inset-0 z-20 flex items-center pl-6 sm:pl-14 pr-10 transition-all duration-500 ${
+          className={`absolute inset-0 z-20 flex items-end pb-12 lg:items-center lg:pb-0 pl-4 pr-4 sm:pl-14 sm:pr-10 transition-all duration-500 ${
             isIntro
               ? "opacity-100 pointer-events-auto"
               : "opacity-0 pointer-events-none"
           }`}
         >
-          <div className="max-w-xl lg:max-w-[42vw]">
+          <div className="w-full max-w-xl lg:max-w-[42vw]">
             <BlurTextReveal
               as="p"
               text={hero.subtitle}
               active={isIntro}
               stagger={0.01}
-              className="font-mono text-[11px] uppercase tracking-[0.28em] text-[#E6C27A]"
+              className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] sm:tracking-[0.28em] text-[#E6C27A]"
             />
 
             <BlurTextReveal
@@ -275,7 +275,7 @@ export function SasaniumExperience() {
               text={hero.name}
               active={isIntro}
               stagger={0.015}
-              className="mt-2 text-4xl font-medium leading-[1.02] tracking-[-0.03em] text-[#f0f2f0] sm:text-6xl md:text-7xl"
+              className="mt-2 text-3xl font-medium leading-[1.02] tracking-[-0.03em] text-[#f0f2f0] sm:text-6xl md:text-7xl"
             />
 
             <BlurTextReveal
@@ -302,7 +302,7 @@ export function SasaniumExperience() {
                 href={hero.handleUrl}
                 label={hero.handle}
                 external
-                className="border border-[#E6C27A]/50 bg-[#0B1021]/80 px-3.5 py-1.5 text-[#E6C27A] hover:border-[#E6C27A]"
+                className="min-h-[44px] py-2.5 lg:min-h-0 lg:py-1.5 border border-[#E6C27A]/50 bg-[#0B1021]/80 px-3.5 text-[#E6C27A] hover:border-[#E6C27A]"
               />
             </div>
           </div>
@@ -318,7 +318,7 @@ export function SasaniumExperience() {
           }`}
         >
           <div
-            className="absolute left-1/2 top-1/2 h-[88vh] w-[88vh] max-h-[820px] max-w-[820px] will-change-transform"
+            className="absolute left-1/2 top-1/2 h-[min(86vw,86vh)] w-[min(86vw,86vh)] lg:h-[88vh] lg:w-[88vh] max-h-[820px] max-w-[820px] will-change-transform"
             style={{
               transform: `translate(-50%, -50%) rotate(${globeTextAngle.toFixed(2)}deg)`,
             }}
@@ -358,13 +358,13 @@ export function SasaniumExperience() {
         {/* STAGE 3 (44% - 67%): Diagonal 3D DNA Double-Helix + 60fps Top-to-Bottom Scroll-Driven Disciplines */}
         <section
           aria-hidden={!isHelix}
-          className={`absolute inset-0 z-20 flex items-end justify-end pb-14 sm:pb-20 pr-6 sm:pr-14 pl-6 ${
+          className={`absolute inset-0 z-20 flex items-end justify-end pb-10 sm:pb-20 pr-4 sm:pr-14 pl-4 sm:pl-6 ${
             isHelix ? "pointer-events-auto" : "pointer-events-none opacity-0"
           }`}
         >
           <div className="max-w-lg text-right">
             <p
-              className="font-mono text-[11px] font-medium uppercase tracking-[0.28em] text-[#E6C27A] will-change-transform"
+              className="font-mono text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.22em] sm:tracking-[0.28em] text-[#E6C27A] will-change-transform"
               style={{
                 opacity: s3Eyebrow.opacity,
                 transform: `translate3d(0, ${s3Eyebrow.y.toFixed(2)}px, 0)`,
@@ -373,7 +373,7 @@ export function SasaniumExperience() {
               {activeStop.number} · {activeStop.landmark.toUpperCase()}
             </p>
             <h2
-              className="mt-2 text-3xl font-medium leading-[1.03] tracking-[-0.03em] text-[#f0f2f0] sm:text-5xl will-change-transform"
+              className="mt-2 text-2xl font-medium leading-[1.03] tracking-[-0.03em] text-[#f0f2f0] sm:text-5xl will-change-transform"
               style={{
                 opacity: s3Title.opacity,
                 transform: `translate3d(0, ${s3Title.y.toFixed(2)}px, 0)`,
@@ -426,10 +426,10 @@ export function SasaniumExperience() {
             isWorks ? "pointer-events-auto" : "pointer-events-none opacity-0"
           }`}
         >
-          <div className="px-6 sm:px-14 mb-6 flex flex-wrap items-end justify-between gap-4">
+          <div className="px-4 sm:px-14 mb-4 sm:mb-6 flex flex-wrap items-end justify-between gap-2 sm:gap-4">
             <div>
               <p
-                className="font-mono text-[10px] uppercase tracking-[0.28em] text-[#8b8f8c] will-change-transform"
+                className="font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.2em] sm:tracking-[0.28em] text-[#8b8f8c] will-change-transform"
                 style={{
                   opacity: s4Kicker.opacity,
                   transform: `translate3d(0, ${s4Kicker.y.toFixed(2)}px, 0)`,
@@ -439,7 +439,7 @@ export function SasaniumExperience() {
                 {sheet.pill2.toUpperCase()}
               </p>
               <h2
-                className="mt-1 text-3xl sm:text-5xl font-bold uppercase tracking-[-0.03em] text-[#f0f2f0] will-change-transform"
+                className="mt-1 text-2xl sm:text-5xl font-bold uppercase tracking-[-0.03em] text-[#f0f2f0] will-change-transform"
                 style={{
                   opacity: s4Title.opacity,
                   transform: `translate3d(0, ${s4Title.y.toFixed(2)}px, 0)`,
@@ -449,7 +449,7 @@ export function SasaniumExperience() {
               </h2>
             </div>
             <span
-              className="font-mono text-xs text-[#E6C27A] will-change-transform"
+              className="font-mono text-[11px] sm:text-xs text-[#E6C27A] will-change-transform"
               style={{
                 opacity: s4Title.opacity,
                 transform: `translate3d(0, ${s4Title.y.toFixed(2)}px, 0)`,
@@ -462,7 +462,7 @@ export function SasaniumExperience() {
           <div ref={worksViewportRef} className="overflow-hidden w-full">
             <div
               ref={worksRowRef}
-              className="flex w-max gap-6 px-6 sm:px-14 will-change-transform"
+              className="flex w-max gap-4 sm:gap-6 px-4 sm:px-14 will-change-transform"
               style={{
                 transform: `translate3d(${worksTranslatePx.toFixed(1)}px, 0, 0)`,
               }}
@@ -478,7 +478,7 @@ export function SasaniumExperience() {
                 return (
                   <article
                     key={card.id}
-                    className="w-[300px] sm:w-[360px] shrink-0 border border-white/15 bg-[#0B1021]/88 backdrop-blur-md p-5 flex flex-col justify-between gap-4 will-change-transform"
+                    className="w-[calc(100vw-2rem)] max-w-[320px] sm:w-[360px] sm:max-w-none shrink-0 border border-white/15 bg-[#0B1021]/88 backdrop-blur-md p-4 sm:p-5 flex flex-col justify-between gap-3 sm:gap-4 will-change-transform"
                     style={{
                       opacity: cardAnim.opacity,
                       transform: `translate3d(0, ${cardAnim.y.toFixed(2)}px, 0)`,
@@ -516,7 +516,7 @@ export function SasaniumExperience() {
         {/* STAGE 5 (80% - 91%): Circling Shahbaz Falcon Emblem + Tools & Closing Line */}
         <section
           aria-hidden={!isGalaxy}
-          className={`absolute inset-0 z-20 flex flex-col justify-center pl-6 sm:pl-14 pr-6 transition-opacity duration-500 ${
+          className={`absolute inset-0 z-20 flex flex-col justify-center pl-4 pr-4 sm:pl-14 sm:pr-6 transition-opacity duration-500 ${
             isGalaxy
               ? "opacity-100 pointer-events-auto"
               : "opacity-0 pointer-events-none"
@@ -528,9 +528,9 @@ export function SasaniumExperience() {
               text="And still building plenty more."
               active={isGalaxy}
               stagger={0.014}
-              className="text-3xl sm:text-5xl font-medium leading-[1.05] tracking-[-0.03em] text-[#f0f2f0]"
+              className="text-2xl sm:text-5xl font-medium leading-[1.05] tracking-[-0.03em] text-[#f0f2f0]"
             />
-            <div className="mt-6 flex flex-wrap gap-2">
+            <div className="mt-4 sm:mt-6 flex flex-wrap gap-1.5 sm:gap-2">
               {sheet.toolsTicker.map((tool) => (
                 <span
                   key={tool}
@@ -546,13 +546,13 @@ export function SasaniumExperience() {
         {/* STAGE 6 (91% - 100%): Centered Gold Particle Frame + Contact & Footer */}
         <section
           aria-hidden={!isContact}
-          className={`absolute inset-0 z-20 flex flex-col items-center justify-center px-6 text-center transition-opacity duration-500 ${
+          className={`absolute inset-0 z-20 flex flex-col items-center justify-center px-5 sm:px-6 text-center transition-opacity duration-500 ${
             isContact
               ? "opacity-100 pointer-events-auto"
               : "opacity-0 pointer-events-none"
           }`}
         >
-          <div className="max-w-xl px-4">
+          <div className="max-w-xl px-2 sm:px-4">
             <p className="font-mono text-[10px] uppercase tracking-[0.26em] text-[#8b8f8c]">
               GET IN TOUCH
             </p>
@@ -561,22 +561,22 @@ export function SasaniumExperience() {
               text={contact.headline}
               active={isContact}
               stagger={0.014}
-              className="mt-3 text-3xl sm:text-5xl font-bold uppercase leading-[0.95] tracking-[-0.03em] text-[#f0f2f0]"
+              className="mt-3 text-2xl sm:text-5xl font-bold uppercase leading-[0.95] tracking-[-0.03em] text-[#f0f2f0]"
             />
-            <p className="mt-4 text-sm leading-relaxed text-[#f0f2f0]/80 sm:text-base">
+            <p className="mt-3 sm:mt-4 text-xs sm:text-base leading-relaxed text-[#f0f2f0]/80">
               {contact.text}
             </p>
-            <div className="mt-6 flex items-center justify-center gap-4">
+            <div className="mt-5 sm:mt-6 flex items-center justify-center gap-4">
               <ParticleLink
                 href={contact.handleUrl}
                 label={`${contact.handle} ↗`}
                 external
-                className="border border-[#E6C27A]/50 bg-[#0B1021]/85 px-6 py-2.5 font-mono text-xs uppercase tracking-[0.16em] text-[#f0f2f0] hover:border-[#E6C27A]"
+                className="min-h-[44px] border border-[#E6C27A]/50 bg-[#0B1021]/85 px-6 py-2.5 font-mono text-xs uppercase tracking-[0.16em] text-[#f0f2f0] hover:border-[#E6C27A]"
               />
             </div>
           </div>
 
-          <div className="absolute bottom-4 left-6 right-6 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-[#8b8f8c]">
+          <div className="absolute bottom-3 sm:bottom-4 left-4 right-4 sm:left-6 sm:right-6 flex flex-col sm:flex-row items-center justify-between gap-1 font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.16em] sm:tracking-[0.18em] text-[#8b8f8c] text-center sm:text-left">
             <span>{contact.copyright}</span>
             <span>{hero.location}</span>
           </div>

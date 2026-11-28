@@ -15,10 +15,10 @@ export const SasaniumHeader = memo(function SasaniumHeader({
   onLocaleChange,
 }: SasaniumHeaderProps) {
   return (
-    <header className="pointer-events-none fixed top-0 left-0 right-0 z-30 flex items-center justify-between px-6 py-5 sm:px-10">
+    <header className="pointer-events-none fixed top-0 left-0 right-0 z-30 flex items-center justify-between px-4 py-3 sm:px-10 sm:py-5">
       <Link
         href="/"
-        className="pointer-events-auto text-[13px] font-semibold tracking-[0.22em] uppercase text-[#f0f2f0] hover:text-[#E6C27A] transition-colors focus:outline-none"
+        className="pointer-events-auto inline-flex min-h-[44px] lg:min-h-0 items-center text-[13px] font-semibold tracking-[0.22em] uppercase text-[#f0f2f0] hover:text-[#E6C27A] transition-colors focus:outline-none"
       >
         SASANIUM
       </Link>
@@ -32,7 +32,7 @@ export const SasaniumHeader = memo(function SasaniumHeader({
           <button
             type="button"
             onClick={() => onLocaleChange("en")}
-            className={`cursor-pointer px-1.5 py-1 transition-colors ${
+            className={`cursor-pointer min-h-[44px] min-w-[44px] lg:min-h-0 lg:min-w-0 px-2 py-1 lg:px-1.5 transition-colors ${
               locale === "en"
                 ? "text-[#E6C27A] font-semibold"
                 : "text-[#8b8f8c] hover:text-[#f0f2f0]"
@@ -44,7 +44,7 @@ export const SasaniumHeader = memo(function SasaniumHeader({
           <button
             type="button"
             onClick={() => onLocaleChange("tr")}
-            className={`cursor-pointer px-1.5 py-1 transition-colors ${
+            className={`cursor-pointer min-h-[44px] min-w-[44px] lg:min-h-0 lg:min-w-0 px-2 py-1 lg:px-1.5 transition-colors ${
               locale === "tr"
                 ? "text-[#E6C27A] font-semibold"
                 : "text-[#8b8f8c] hover:text-[#f0f2f0]"

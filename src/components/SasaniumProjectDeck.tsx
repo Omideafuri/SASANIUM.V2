@@ -34,7 +34,7 @@ export const SasaniumProjectDeck = memo(function SasaniumProjectDeck({
   };
 
   return (
-    <div className="pointer-events-auto absolute bottom-5 right-5 z-20 w-[300px] sm:w-[340px] border border-white/15 bg-[#0B1021]/90 backdrop-blur-md">
+    <div className="pointer-events-auto absolute bottom-4 left-4 right-4 sm:left-auto sm:bottom-5 sm:right-5 z-20 w-auto sm:w-[340px] border border-white/15 bg-[#0B1021]/90 backdrop-blur-md">
       <div className="flex items-center justify-between border-b border-white/10 px-3.5 py-2">
         <span className="font-mono text-[10px] tracking-[0.14em] uppercase text-[#71717A] tabular-nums">
           {project.number} // {project.year}
@@ -58,12 +58,12 @@ export const SasaniumProjectDeck = memo(function SasaniumProjectDeck({
           </div>
         </div>
 
-        <div className="flex items-center gap-1 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-1 shrink-0">
           <button
             type="button"
             onClick={handlePrev}
             aria-label="Previous project"
-            className="h-7 w-7 flex items-center justify-center border border-white/15 text-[#F4F4F2] hover:border-[#E6C27A] hover:text-[#E6C27A] transition-colors cursor-pointer font-mono text-xs"
+            className="h-11 w-11 sm:h-7 sm:w-7 flex items-center justify-center border border-white/15 text-[#F4F4F2] hover:border-[#E6C27A] hover:text-[#E6C27A] transition-colors cursor-pointer font-mono text-xs"
           >
             ←
           </button>
@@ -71,7 +71,7 @@ export const SasaniumProjectDeck = memo(function SasaniumProjectDeck({
             type="button"
             onClick={handleNext}
             aria-label="Next project"
-            className="h-7 w-7 flex items-center justify-center border border-white/15 text-[#F4F4F2] hover:border-[#E6C27A] hover:text-[#E6C27A] transition-colors cursor-pointer font-mono text-xs"
+            className="h-11 w-11 sm:h-7 sm:w-7 flex items-center justify-center border border-white/15 text-[#F4F4F2] hover:border-[#E6C27A] hover:text-[#E6C27A] transition-colors cursor-pointer font-mono text-xs"
           >
             →
           </button>

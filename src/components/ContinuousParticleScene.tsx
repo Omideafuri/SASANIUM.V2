@@ -985,8 +985,10 @@ export const ContinuousParticleScene = memo(function ContinuousParticleScene({
           const sx = shahCx + rx * shahScale;
           const sy = shahCy + ry * shahScale;
 
-          const fx = cx + frameX[i] * Math.min(w * 0.38, 520);
-          const fy = cy + frameY[i] * Math.min(h * 0.3, 250);
+          const frameHalfW = w < 640 ? w * 0.45 : Math.min(w * 0.38, 520);
+          const frameHalfH = w < 640 ? Math.min(h * 0.34, 240) : Math.min(h * 0.3, 250);
+          const fx = cx + frameX[i] * frameHalfW;
+          const fy = cy + frameY[i] * frameHalfH;
 
           x = sx + (fx - sx) * t;
           y = sy + (fy - sy) * t;

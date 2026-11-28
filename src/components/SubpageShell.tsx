@@ -57,14 +57,14 @@ export function SubpageShell({ children }: SubpageShellProps) {
 
   return (
     <div className="min-h-screen bg-[#0B1021] text-[#f0f2f0]">
-      <div className="sticky top-0 z-30">
+      <div className="fixed top-0 left-0 right-0 z-30 h-16 sm:h-[68px] bg-[#0B1021]/90 backdrop-blur-md border-b border-white/10">
         <SasaniumHeader
           locale={locale}
           onLocaleChange={setLocale}
           scrollProgress={scrollProgress}
         />
       </div>
-      <main>{children}</main>
+      <main className="pt-16 sm:pt-20">{children}</main>
       <SasaniumContactFooter />
     </div>
   );
