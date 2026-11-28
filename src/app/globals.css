@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+  --color-midnight: #0b1021;
+  --color-ivory: #f0f2f0;
+  --color-muted-gray: #8b8f8c;
+  --color-champagne: #e6c27a;
+}
+
+:root {
+  color-scheme: dark;
+  --background: #0b1021;
+  --foreground: #f0f2f0;
+  --muted: #8b8f8c;
+  --accent: #e6c27a;
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+html,
+body {
+  background-color: #0b1021;
+  color: #f0f2f0;
+  margin: 0;
+  padding: 0;
+  min-height: 100svh;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Stepped film-grain texture matching ingrassiadaniel.it */
+@keyframes grain {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  10% { transform: translate3d(-5%, -10%, 0); }
+  20% { transform: translate3d(-15%, 5%, 0); }
+  30% { transform: translate3d(7%, -15%, 0); }
+  40% { transform: translate3d(-5%, 15%, 0); }
+  50% { transform: translate3d(-15%, 10%, 0); }
+  60% { transform: translate3d(15%, 0, 0); }
+  70% { transform: translate3d(0, 15%, 0); }
+  80% { transform: translate3d(3%, 15%, 0); }
+  90% { transform: translate3d(-10%, 10%, 0); }
+}
+
+.noise-layer {
+  position: fixed;
+  top: -110%;
+  left: -50%;
+  width: 300%;
+  height: 300%;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.065;
+  background-image: radial-gradient(rgba(240, 242, 240, 0.38) 0.6px, transparent 0.6px),
+    radial-gradient(rgba(240, 242, 240, 0.22) 0.6px, transparent 0.6px);
+  background-size: 6px 6px, 9px 9px;
+  background-position: 0 0, 3px 4px;
+  animation: grain 3s steps(5, end) infinite;
+}
+
+@keyframes spinSlow {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.orbital-ring-spin {
+  animation: spinSlow 36s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .noise-layer,
+  .orbital-ring-spin {
+    animation: none;
+  }
+}
+
+/* Custom gold cursor matching ingrassiadaniel.it */
+.has-custom-cursor,
+.has-custom-cursor * {
+  cursor: none !important;
+}
+
+.gold-cursor-root {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 120;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.gold-cursor-root[data-visible="true"] {
+  opacity: 1;
+}
+
+.gold-cursor-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.gold-cursor-head {
+  --s: 8px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--s);
+  height: var(--s);
+  margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
+  border-radius: 50%;
+  background-color: #e6c27a;
+  box-shadow: 0 0 10px 2px #e6c27a;
+  will-change: transform;
+  transition: width 0.3s ease, height 0.3s ease, margin 0.3s ease,
+    background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gold-cursor-root[data-hover="true"] .gold-cursor-head {
+  --s: 40px;
+  background-color: transparent;
+  box-shadow: inset 0 0 0 1px #e6c27a;
+}
