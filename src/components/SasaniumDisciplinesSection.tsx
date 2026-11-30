@@ -1,10 +1,12 @@
 "use client";
 
-import { SASANIUM_CONTENT } from "@/content/sasanium";
+import { getSasaniumContent } from "@/content/sasanium";
+import { useSasaniumLocale } from "./SubpageShell";
 import { SplitReveal } from "./SplitReveal";
 
 export function SasaniumDisciplinesSection() {
-  const { stops, ui } = SASANIUM_CONTENT;
+  const locale = useSasaniumLocale();
+  const { stops, ui } = getSasaniumContent(locale);
 
   return (
     <section

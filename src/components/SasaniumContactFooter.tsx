@@ -1,10 +1,12 @@
 "use client";
 
-import { SASANIUM_CONTENT } from "@/content/sasanium";
+import { getSasaniumContent } from "@/content/sasanium";
+import { useSasaniumLocale } from "./SubpageShell";
 import { SplitReveal } from "./SplitReveal";
 
 export function SasaniumContactFooter() {
-  const { contact } = SASANIUM_CONTENT;
+  const locale = useSasaniumLocale();
+  const { contact } = getSasaniumContent(locale);
 
   return (
     <footer
@@ -41,6 +43,17 @@ export function SasaniumContactFooter() {
               </span>
             </a>
           )}
+          {contact.socials.map((soc) => (
+            <a
+              key={soc.label}
+              href={soc.href}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex min-h-[44px] items-center border border-white/15 bg-white/[0.02] px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#8b8f8c] transition-colors hover:border-[#E6C27A]/50 hover:text-[#E6C27A]"
+            >
+              {soc.label}
+            </a>
+          ))}
         </div>
 
         <div className="mt-14 border-t border-white/10 pt-6 font-mono text-xs uppercase tracking-[0.18em] text-[#71717A]">

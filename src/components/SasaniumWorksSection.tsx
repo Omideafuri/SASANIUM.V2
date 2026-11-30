@@ -3,7 +3,8 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { SASANIUM_CONTENT, type SheetProjectCard } from "@/content/sasanium";
+import { getSasaniumContent, type SheetProjectCard } from "@/content/sasanium";
+import { useSasaniumLocale } from "./SubpageShell";
 import { SplitReveal } from "./SplitReveal";
 
 if (typeof window !== "undefined") {
@@ -35,7 +36,8 @@ const TONE_STYLES: Record<
 };
 
 export function SasaniumWorksSection() {
-  const { sheet } = SASANIUM_CONTENT;
+  const locale = useSasaniumLocale();
+  const { sheet } = getSasaniumContent(locale);
 
   const sectionRef = useRef<HTMLElement | null>(null);
   const pill1Ref = useRef<HTMLSpanElement | null>(null);

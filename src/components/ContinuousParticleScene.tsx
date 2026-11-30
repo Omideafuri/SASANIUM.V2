@@ -1,6 +1,7 @@
 "use client";
 
 import { memo, useEffect, useRef } from "react";
+import { getStage5LineOffsetX } from "@/content/sasanium";
 
 export const PARTICLE_COUNT = 8000;
 
@@ -181,9 +182,12 @@ export const ContinuousParticleScene = memo(function ContinuousParticleScene({
       helixStrand[i] = mod < 4 ? 0 : mod < 8 ? 1 : 2;
       helixJitter[i] = (rand() - 0.5) * 0.05;
 
-      // Ribbon Wave
-      waveU[i] = (i / PARTICLE_COUNT) * 2 - 1;
-      waveV[i] = (rand() - 0.5) * 2;
+      // Stage 4 & 5: 16-strand braided ribbon parameters (500 particles per strand)
+      const strandIdx = i % 16;
+      const sNorm = (strandIdx / 15) * 2 - 1;
+      const alongStrand = Math.floor(i / 16) / (PARTICLE_COUNT / 16 - 1);
+      waveU[i] = alongStrand * 2 - 1;
+      waveV[i] = sNorm;
 
       // Fallback Shahbaz
       shahX[i] = Math.cos(fa) * 0.22;
@@ -826,13 +830,9 @@ export const ContinuousParticleScene = memo(function ContinuousParticleScene({
       const helixSpin = reducedMotion ? 0 : elapsedSec * 0.55 + scrollP * 14;
       const waveTime = reducedMotion ? 0 : elapsedSec * 0.8 + scrollP * 10;
 
-      // Shahbaz circling around itself
-      const shahOrbit = reducedMotion ? 0 : elapsedSec * 0.65;
-      const shahCx = cx + w * 0.1 + Math.cos(shahOrbit) * 26;
-      const shahCy = cy + Math.sin(shahOrbit) * 20;
-      const shahRot = reducedMotion ? 0 : Math.sin(shahOrbit * 0.7) * 0.08;
-      const cosS = Math.cos(shahRot);
-      const sinS = Math.sin(shahRot);
+      // Stage 5: Unbroken 20% thicker swirling line using ALL 8,000 particles
+      const lineSpreadW = w < 640 ? w * 0.55 : w;
+      const s5Exact = Math.max(0, Math.min(1, (scrollP - 0.815) / 0.105));
 
       // Scroll Milestones:
       // 0.00 -> 0.07: Detailed Portrait Bust (bottom-anchored, ingrassiadaniel.it style)
@@ -927,9 +927,9 @@ export const ContinuousParticleScene = memo(function ContinuousParticleScene({
           y = gy + (hy - gy) * t;
           depthShade = 0.5 + 0.5 * ((hz + 1) * 0.5);
           rad = 1.3;
-        } else if (p < 0.8) {
-          // Stage 3 -> 4: DNA Helix -> Undulating 3D Ribbon Wave
-          const t = easeInOutCubic((p - 0.67) / 0.13);
+        } else if (p < 0.75) {
+          // Stage 3 -> 4: DNA Helix -> 16-Strand Braided Horizontal Wave Ribbon
+          const t = easeInOutCubic((p - 0.67) / 0.08);
 
           const u = helixU[i];
           const strand = helixStrand[i];
@@ -946,44 +946,81 @@ export const ContinuousParticleScene = memo(function ContinuousParticleScene({
           const hy = cy - u * h * 0.38 + hxOffset * 0.65 + hz * minDim * 0.04;
 
           const wu = waveU[i];
-          const wv = waveV[i];
-          const crest = Math.sin(wu * 4.2 + waveTime) * h * 0.16;
-          const twist = Math.cos(wu * 3.1 + wv * 1.6 + waveTime * 0.7);
-          const wx = cx + wu * w * 0.52 + wv * w * 0.06;
-          const wy = cy - wu * h * 0.24 + crest + wv * h * 0.14 * twist;
+          const sNorm = waveV[i];
+          const sIdx = i % 16;
+          const env = Math.sin(wu * 4.8 + sIdx * 0.22 + waveTime * 0.65);
+          const pinch = Math.cos(wu * 2.9 - sIdx * 0.14 + waveTime * 0.25);
+          const crest = Math.sin(wu * 3.4 + waveTime * 0.5) * h * 0.12;
+          const strandSpreadY =
+            sNorm * (14 + Math.abs(env) * 58) * pinch +
+            Math.sin(wu * 7.5 + sNorm * 2.4) * 18;
+          const wx = cx + wu * w * 0.52;
+          const wy = cy - wu * h * 0.18 + crest + strandSpreadY;
 
           x = hx + (wx - hx) * t;
           y = hy + (wy - hy) * t;
-          depthShade = 0.55 + 0.45 * ((twist + 1) * 0.5);
-          rad = 1.3;
-        } else if (p < 0.91) {
-          // Stage 4 -> 5: Continuous morph Ribbon Wave -> Circling Shahbaz Falcon Emblem
-          const t = easeInOutCubic((p - 0.8) / 0.11);
+          depthShade = 0.68 + 0.32 * Math.abs(pinch);
+          rad = 1.2;
+        } else if (p < 0.92) {
+          // Stage 4 -> 5: Organic morph (0.75 -> 0.812) into 16-Strand Braided Vertical Wave Ribbon
+          const rawT = Math.max(0, Math.min(1, (p - 0.75) / 0.062));
+          const sIdx = i % 16;
+          const sNorm = waveV[i];
+          const alongFrac = (waveU[i] + 1) * 0.5;
+          const seqT = easeInOutCubic((rawT - alongFrac * 0.22) / 0.78);
 
           const wu = waveU[i];
-          const wv = waveV[i];
-          const crest = Math.sin(wu * 4.2 + waveTime) * h * 0.16;
-          const twist = Math.cos(wu * 3.1 + wv * 1.6 + waveTime * 0.7);
-          const wx = cx + wu * w * 0.52 + wv * w * 0.06;
-          const wy = cy - wu * h * 0.24 + crest + wv * h * 0.14 * twist;
+          const env4 = Math.sin(wu * 4.8 + sIdx * 0.22 + waveTime * 0.65);
+          const pinch4 = Math.cos(wu * 2.9 - sIdx * 0.14 + waveTime * 0.25);
+          const crest4 = Math.sin(wu * 3.4 + waveTime * 0.5) * h * 0.12;
+          const spreadY4 =
+            sNorm * (14 + Math.abs(env4) * 58) * pinch4 +
+            Math.sin(wu * 7.5 + sNorm * 2.4) * 18;
+          const wx = cx + wu * w * 0.52;
+          const wy = cy - wu * h * 0.18 + crest4 + spreadY4;
 
-          const rx = shahX[i] * cosS - shahY[i] * sinS;
-          const ry = shahX[i] * sinS + shahY[i] * cosS;
-          const sx = shahCx + rx * shahScale;
-          const sy = shahCy + ry * shahScale;
+          const uLine = -0.12 + alongFrac * 1.24;
+          const worldY = (0.35 + uLine * 2.8) * h;
+          const scrollOffsetY = s5Exact * 2.4 * h;
 
-          x = wx + (sx - wx) * t;
-          y = wy + (sy - wy) * t;
-          depthShade = 0.72 + 0.28 * ((shahZ[i] + 0.04) / 0.08);
-          rad = 1.3 + (shahRad[i] - 1.3) * t;
+          // 16-strand braided wave around the winding spine (matching reference image)
+          const env5 = Math.sin(uLine * 11.5 + sIdx * 0.2 + waveTime * 0.45);
+          const pinch5 = Math.cos(uLine * 6.2 - sIdx * 0.14);
+          const braidScale = w < 640 ? 0.55 : 1.0;
+          const strandOffsetX =
+            (sNorm * (16 + Math.abs(env5) * 46) * pinch5 +
+              Math.sin(uLine * 19.0 + sNorm * 2.2) * 14) *
+            braidScale;
+
+          const sx = cx + getStage5LineOffsetX(uLine) * lineSpreadW + strandOffsetX;
+          const sy = worldY - scrollOffsetY + Math.cos(uLine * 14.0 + sIdx * 0.28) * 6;
+
+          const arc = Math.sin(seqT * Math.PI) * 32 * sNorm;
+          x = wx + (sx - wx) * seqT + arc;
+          y = wy + (sy - wy) * seqT + Math.sin(seqT * Math.PI) * 20 * wu;
+          depthShade = 0.72 + 0.28 * Math.abs(pinch5);
+          rad = 1.18 + Math.abs(env5) * 0.25;
         } else {
-          // Stage 5 -> 6: Continuous morph Shahbaz Falcon -> Centered Gold Rectangular Frame
-          const t = easeInOutCubic((p - 0.91) / 0.09);
+          // Stage 5 -> 6: 16-Strand Braided Line morphs cleanly (0.92 -> 0.955) into Centered Gold Frame
+          const t = easeInOutCubic((p - 0.92) / 0.035);
 
-          const rx = shahX[i] * cosS - shahY[i] * sinS;
-          const ry = shahX[i] * sinS + shahY[i] * cosS;
-          const sx = shahCx + rx * shahScale;
-          const sy = shahCy + ry * shahScale;
+          const sIdx = i % 16;
+          const sNorm = waveV[i];
+          const alongFrac = (waveU[i] + 1) * 0.5;
+          const uLine = -0.12 + alongFrac * 1.24;
+          const worldY = (0.35 + uLine * 2.8) * h;
+          const scrollOffsetY = 2.4 * h;
+
+          const env5 = Math.sin(uLine * 11.5 + sIdx * 0.2 + waveTime * 0.45);
+          const pinch5 = Math.cos(uLine * 6.2 - sIdx * 0.14);
+          const braidScale = w < 640 ? 0.55 : 1.0;
+          const strandOffsetX =
+            (sNorm * (16 + Math.abs(env5) * 46) * pinch5 +
+              Math.sin(uLine * 19.0 + sNorm * 2.2) * 14) *
+            braidScale;
+
+          const sx = cx + getStage5LineOffsetX(uLine) * lineSpreadW + strandOffsetX;
+          const sy = worldY - scrollOffsetY + Math.cos(uLine * 14.0 + sIdx * 0.28) * 6;
 
           const frameHalfW = w < 640 ? w * 0.45 : Math.min(w * 0.38, 520);
           const frameHalfH = w < 640 ? Math.min(h * 0.34, 240) : Math.min(h * 0.3, 250);
@@ -992,8 +1029,8 @@ export const ContinuousParticleScene = memo(function ContinuousParticleScene({
 
           x = sx + (fx - sx) * t;
           y = sy + (fy - sy) * t;
-          depthShade = 0.7 + 0.3 * ((frameZ[i] + 0.06) / 0.12);
-          rad = shahRad[i] + (1.3 - shahRad[i]) * t;
+          depthShade = 0.72 + 0.28 * ((frameZ[i] + 0.06) / 0.12);
+          rad = 1.3 + (1.3 - 1.3) * t;
         }
 
         // Blend with Preloader Ring (ringMix: 1 -> 0) before Lion & Sun

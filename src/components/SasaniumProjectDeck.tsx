@@ -1,7 +1,7 @@
 "use client";
 
 import { memo, useState } from "react";
-import { Locale, SASANIUM_CONTENT } from "@/content/sasanium";
+import { getSasaniumContent, Locale } from "@/content/sasanium";
 
 interface SasaniumProjectDeckProps {
   locale: Locale;
@@ -19,10 +19,10 @@ function statusPillClasses(tone: "ink" | "accent" | "sand"): string {
 }
 
 export const SasaniumProjectDeck = memo(function SasaniumProjectDeck({
-  locale: _locale,
+  locale,
 }: SasaniumProjectDeckProps) {
   const [activeIdx, setActiveIdx] = useState(0);
-  const cards = SASANIUM_CONTENT.sheet.cards;
+  const cards = getSasaniumContent(locale).sheet.cards;
   const project = cards[activeIdx];
 
   const handlePrev = () => {

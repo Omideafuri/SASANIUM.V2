@@ -4,8 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import Lenis from "lenis";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { SASANIUM_CONTENT } from "@/content/sasanium";
-import { Locale } from "@/content/sasanium";
+import {
+  getSasaniumContent,
+  getStage5LineOffsetX,
+  Locale,
+  STAGE5_TOOLS_LIST,
+} from "@/content/sasanium";
 import { SasaniumHeader } from "./SasaniumHeader";
 import { LoadingScreen } from "./LoadingScreen";
 import {
@@ -118,7 +122,7 @@ export function SasaniumExperience() {
     };
   }, []);
 
-  const { hero, stops, sheet, contact } = SASANIUM_CONTENT;
+  const { hero, stops, sheet, contact, ui, extra } = getSasaniumContent(locale);
 
   // Stage -1: Scroll-driven old typewriter letter count for "SASANIUM" (0 -> 8 letters across 0.00 -> 0.055)
   const sasaniumWord = "SASANIUM";
@@ -144,9 +148,11 @@ export function SasaniumExperience() {
   );
   // Stage 3 starts only after Globe begins morphing into DNA Helix (0.44+)
   const isHelix = scrollProgress >= 0.44 && scrollProgress < 0.67;
-  const isWorks = scrollProgress >= 0.67 && scrollProgress < 0.8;
-  const isGalaxy = scrollProgress >= 0.8 && scrollProgress < 0.91;
-  const isContact = scrollProgress >= 0.91;
+  const isWorks = scrollProgress >= 0.67 && scrollProgress < 0.78;
+  // Stage 5 UI appears only after Ribbon Wave finishes morphing into the line (~0.812) and fades before Stage 6 morph (0.92)
+  const isStage5Active = scrollProgress >= 0.812 && scrollProgress < 0.92;
+  // Stage 6 Contact appears only after the line finishes morphing into the rectangular frame (0.955+)
+  const isContact = scrollProgress >= 0.955;
 
   // Active discipline index (0..5) spread calmly across 0.44..0.67
   const helixSpan = 0.23;
@@ -166,8 +172,8 @@ export function SasaniumExperience() {
   const s3Practice = bandFade(slotLocalP, 0.26, 0.4, 0.9, 1.0);
   const s3Steps = [s3Step0, s3Step1, s3Step2];
 
-  // Stage 4 (0.67..0.80): Top-to-bottom header + sequential card reveals + full horizontal scroll
-  const s4P = clamp01((scrollProgress - 0.67) / 0.13);
+  // Stage 4 (0.67..0.78): Top-to-bottom header + sequential card reveals + full horizontal scroll
+  const s4P = clamp01((scrollProgress - 0.67) / 0.11);
   const s4Kicker = bandFade(s4P, 0.0, 0.12, 0.9, 1.0);
   const s4Title = bandFade(s4P, 0.05, 0.18, 0.91, 1.0);
   const worksProgress = clamp01((s4P - 0.18) / 0.72);
@@ -180,8 +186,19 @@ export function SasaniumExperience() {
       : 1000;
   const worksTranslatePx = -(worksProgress * worksMaxShiftPx);
 
+  // Stage 5 (0.815..0.92): Winding continuous particle line + 13 ordered 45°-rounded badges
+  const s5P = clamp01((scrollProgress - 0.815) / 0.105);
+  const s5GlobalFade =
+    scrollProgress < 0.812
+      ? 0
+      : scrollProgress < 0.828
+      ? easeOutCubic((scrollProgress - 0.812) / 0.016)
+      : scrollProgress > 0.905
+      ? 1 - easeOutCubic((scrollProgress - 0.905) / 0.015)
+      : 1;
+
   return (
-    <div ref={trackRef} className="relative h-[2200svh] w-full bg-[#0B1021]">
+    <div ref={trackRef} className="relative h-[2500svh] w-full bg-[#0B1021]">
       {/* Gold Particle Ring Loading Screen */}
       <LoadingScreen
         preloaderRingMixRef={preloaderRingMixRef}
@@ -345,10 +362,10 @@ export function SasaniumExperience() {
                 className="font-mono uppercase"
               >
                 <textPath href="#globe-ring-outer" startOffset="4%">
-                  İZMİR, TURKEY · WORKING WORLDWIDE
+                  {extra.globeRingTop}
                 </textPath>
                 <textPath href="#globe-ring-outer" startOffset="54%">
-                  AVAILABLE GLOBALLY · SASANIUM
+                  {extra.globeRingBottom}
                 </textPath>
               </text>
             </svg>
@@ -414,7 +431,7 @@ export function SasaniumExperience() {
                 transform: `translate3d(0, ${s3Practice.y.toFixed(2)}px, 0)`,
               }}
             >
-              In practice: {activeStop.inPractice}
+              {ui.inPracticeLabel}: {activeStop.inPractice}
             </p>
           </div>
         </section>
@@ -435,7 +452,7 @@ export function SasaniumExperience() {
                   transform: `translate3d(0, ${s4Kicker.y.toFixed(2)}px, 0)`,
                 }}
               >
-                SOME SELECTED WORKS · {sheet.pill1.toUpperCase()} ·{" "}
+                {extra.stage4Kicker} · {sheet.pill1.toUpperCase()} ·{" "}
                 {sheet.pill2.toUpperCase()}
               </p>
               <h2
@@ -513,48 +530,79 @@ export function SasaniumExperience() {
           </div>
         </section>
 
-        {/* STAGE 5 (80% - 91%): Circling Shahbaz Falcon Emblem + Tools & Closing Line */}
+        {/* STAGE 5 (81.2% - 92%): Unbroken Winding Particle Line + 13 Ordered 45°-Rounded Tool Badges */}
         <section
-          aria-hidden={!isGalaxy}
-          className={`absolute inset-0 z-20 flex flex-col justify-center pl-4 pr-4 sm:pl-14 sm:pr-6 transition-opacity duration-500 ${
-            isGalaxy
-              ? "opacity-100 pointer-events-auto"
-              : "opacity-0 pointer-events-none"
+          aria-hidden={!isStage5Active}
+          className={`absolute inset-0 z-20 overflow-hidden ${
+            isStage5Active ? "pointer-events-auto" : "pointer-events-none"
           }`}
+          style={{ opacity: s5GlobalFade }}
         >
-          <div className="max-w-md">
+          <div className="pointer-events-none absolute top-16 sm:top-20 left-4 sm:left-14 z-30 max-w-xs sm:max-w-md">
             <BlurTextReveal
               as="h2"
-              text="And still building plenty more."
-              active={isGalaxy}
+              text={extra.stage5Headline}
+              active={isStage5Active}
               stagger={0.014}
-              className="text-2xl sm:text-5xl font-medium leading-[1.05] tracking-[-0.03em] text-[#f0f2f0]"
+              className="text-xl sm:text-4xl font-medium leading-[1.05] tracking-[-0.03em] text-[#f0f2f0]"
             />
-            <div className="mt-4 sm:mt-6 flex flex-wrap gap-1.5 sm:gap-2">
-              {sheet.toolsTicker.map((tool) => (
-                <span
-                  key={tool}
-                  className="border border-white/15 bg-[#0B1021]/85 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#E6C27A]"
-                >
-                  {tool}
-                </span>
-              ))}
-            </div>
           </div>
+
+          {STAGE5_TOOLS_LIST.map((item, idx) => {
+            const u = idx / (STAGE5_TOOLS_LIST.length - 1);
+            const topVh = 35 + u * 280 - s5P * 240;
+            const offsetX = getStage5LineOffsetX(u);
+            // Visibility & animated scale/opacity as badge travels through viewport
+            const inView =
+              topVh > 6 && topVh < 96
+                ? Math.min(
+                    1,
+                    Math.min((topVh - 6) / 14, (96 - topVh) / 14)
+                  )
+                : 0;
+            const scale = 0.86 + inView * 0.14;
+
+            return (
+              <div
+                key={item.number}
+                className="pointer-events-none absolute will-change-transform"
+                style={{
+                  top: `${topVh.toFixed(2)}vh`,
+                  left: `calc(50% + ${(offsetX * 100).toFixed(2)}% * var(--line-spread, 1))`,
+                  opacity: inView,
+                  transform: `translate3d(-50%, -50%, 0) scale(${scale.toFixed(3)})`,
+                }}
+              >
+                <div className="relative flex items-center gap-3 px-4 py-2 sm:px-5 sm:py-2.5">
+                  {/* 45-degree rotated rounded background around each badge */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-11 w-11 sm:h-12 sm:w-12 -translate-x-1/2 -translate-y-1/2 rotate-45 rounded-xl border border-[#E6C27A]/55 bg-[#0B1021]/92 shadow-[0_0_24px_rgba(230,194,122,0.14)]"
+                  />
+                  <span className="rounded-full border border-[#E6C27A]/40 bg-[#0B1021]/92 px-3.5 py-1.5 font-mono text-[10px] sm:text-xs tracking-[0.12em] uppercase text-[#f0f2f0] whitespace-nowrap backdrop-blur-sm">
+                    <span className="mr-2 text-[#E6C27A] tabular-nums">
+                      {item.number}
+                    </span>
+                    {item.label}
+                  </span>
+                </div>
+              </div>
+            );
+          })}
         </section>
 
-        {/* STAGE 6 (91% - 100%): Centered Gold Particle Frame + Contact & Footer */}
+        {/* STAGE 6 (95.5% - 100%): Centered Gold Particle Frame + Contact & Footer */}
         <section
           aria-hidden={!isContact}
-          className={`absolute inset-0 z-20 flex flex-col items-center justify-center px-5 sm:px-6 text-center transition-opacity duration-500 ${
+          className={`absolute inset-0 z-20 flex flex-col items-center justify-center px-5 sm:px-6 text-center transition-all duration-700 ${
             isContact
-              ? "opacity-100 pointer-events-auto"
-              : "opacity-0 pointer-events-none"
+              ? "opacity-100 translate-y-0 pointer-events-auto"
+              : "opacity-0 translate-y-4 pointer-events-none"
           }`}
         >
           <div className="max-w-xl px-2 sm:px-4">
             <p className="font-mono text-[10px] uppercase tracking-[0.26em] text-[#8b8f8c]">
-              GET IN TOUCH
+              {extra.stage6Kicker}
             </p>
             <BlurTextReveal
               as="h2"
@@ -566,13 +614,32 @@ export function SasaniumExperience() {
             <p className="mt-3 sm:mt-4 text-xs sm:text-base leading-relaxed text-[#f0f2f0]/80">
               {contact.text}
             </p>
-            <div className="mt-5 sm:mt-6 flex items-center justify-center gap-4">
+            <div className="mt-5 sm:mt-6 flex flex-col items-center justify-center gap-3">
               <ParticleLink
                 href={contact.handleUrl}
                 label={`${contact.handle} ↗`}
                 external
                 className="min-h-[44px] border border-[#E6C27A]/50 bg-[#0B1021]/85 px-6 py-2.5 font-mono text-xs uppercase tracking-[0.16em] text-[#f0f2f0] hover:border-[#E6C27A]"
               />
+              <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#8b8f8c]">
+                {contact.socials.map((soc, idx) => (
+                  <span key={soc.label} className="inline-flex items-center gap-3">
+                    <a
+                      href={soc.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="hover:text-[#E6C27A] transition-colors"
+                    >
+                      {soc.label}
+                    </a>
+                    {idx < contact.socials.length - 1 && (
+                      <span aria-hidden="true" className="text-white/20">
+                        ·
+                      </span>
+                    )}
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
 

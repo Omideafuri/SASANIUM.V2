@@ -1,11 +1,13 @@
 "use client";
 
-import { SASANIUM_CONTENT } from "@/content/sasanium";
+import { getSasaniumContent } from "@/content/sasanium";
+import { useSasaniumLocale } from "./SubpageShell";
 import { RichText, stripBoldMarkers } from "./RichText";
 import { SplitReveal } from "./SplitReveal";
 
 export function SasaniumIntroSection() {
-  const { hero } = SASANIUM_CONTENT;
+  const locale = useSasaniumLocale();
+  const { hero } = getSasaniumContent(locale);
 
   return (
     <section
