@@ -10,6 +10,13 @@ interface SasaniumHeaderProps {
   scrollProgress?: number;
 }
 
+const LOCALES: { code: Locale; label: string }[] = [
+  { code: "en", label: "EN" },
+  { code: "tr", label: "TR" },
+  { code: "it", label: "IT" },
+  { code: "fr", label: "FR" },
+];
+
 export const SasaniumHeader = memo(function SasaniumHeader({
   locale = "en",
   onLocaleChange,
@@ -29,29 +36,26 @@ export const SasaniumHeader = memo(function SasaniumHeader({
           aria-label="Language selector"
           className="pointer-events-auto flex items-center gap-1 font-mono text-[11px] tracking-[0.16em]"
         >
-          <button
-            type="button"
-            onClick={() => onLocaleChange("en")}
-            className={`cursor-pointer min-h-[44px] min-w-[44px] lg:min-h-0 lg:min-w-0 px-2 py-1 lg:px-1.5 transition-colors ${
-              locale === "en"
-                ? "text-[#E6C27A] font-semibold"
-                : "text-[#8b8f8c] hover:text-[#f0f2f0]"
-            }`}
-          >
-            EN
-          </button>
-          <span className="text-[#8b8f8c]/50" aria-hidden="true">/</span>
-          <button
-            type="button"
-            onClick={() => onLocaleChange("tr")}
-            className={`cursor-pointer min-h-[44px] min-w-[44px] lg:min-h-0 lg:min-w-0 px-2 py-1 lg:px-1.5 transition-colors ${
-              locale === "tr"
-                ? "text-[#E6C27A] font-semibold"
-                : "text-[#8b8f8c] hover:text-[#f0f2f0]"
-            }`}
-          >
-            TR
-          </button>
+          {LOCALES.map((item, idx) => (
+            <span key={item.code} className="inline-flex items-center gap-1">
+              <button
+                type="button"
+                onClick={() => onLocaleChange(item.code)}
+                className={`cursor-pointer min-h-[44px] min-w-[44px] lg:min-h-0 lg:min-w-0 px-2 py-1 lg:px-1.5 transition-colors ${
+                  locale === item.code
+                    ? "text-[#E6C27A] font-semibold"
+                    : "text-[#8b8f8c] hover:text-[#f0f2f0]"
+                }`}
+              >
+                {item.label}
+              </button>
+              {idx < LOCALES.length - 1 && (
+                <span className="text-[#8b8f8c]/50" aria-hidden="true">
+                  /
+                </span>
+              )}
+            </span>
+          ))}
         </div>
       )}
     </header>

@@ -19,6 +19,7 @@ import {
 import { SasaniumProjectDeck } from "./SasaniumProjectDeck";
 import { BlurTextReveal } from "./BlurTextReveal";
 import { ParticleLink } from "./ParticleLink";
+import { ContactTickerButtons } from "./ContactTickerButtons";
 import { RichText } from "./RichText";
 
 if (typeof window !== "undefined") {
@@ -163,8 +164,7 @@ export function SasaniumExperience() {
   const slotLocalP = slotFloat - activeStopIdx; // 0..1 within current discipline
 
   // Top-to-bottom scroll-driven reveals for Stage 3 (pure GPU transform + opacity)
-  const s3Eyebrow = bandFade(slotLocalP, 0.0, 0.14, 0.82, 0.94);
-  const s3Title = bandFade(slotLocalP, 0.05, 0.19, 0.84, 0.96);
+  const s3Title = bandFade(slotLocalP, 0.0, 0.16, 0.84, 0.96);
   const s3Intro = bandFade(slotLocalP, 0.1, 0.24, 0.86, 0.97);
   const s3Step0 = bandFade(slotLocalP, 0.14, 0.28, 0.87, 0.98);
   const s3Step1 = bandFade(slotLocalP, 0.18, 0.32, 0.88, 0.99);
@@ -258,9 +258,13 @@ export function SasaniumExperience() {
         >
           <div className="absolute bottom-5 left-6 hidden sm:flex items-center gap-3">
             <span className="font-mono text-[10px] tracking-[0.16em] uppercase text-[#8b8f8c]">
-              {locale === "en"
-                ? "SCROLL TO EXPLORE"
-                : "KEŞFETMEK İÇİN KAYDIRIN"}
+              {locale === "tr"
+                ? "KEŞFETMEK İÇİN KAYDIRIN"
+                : locale === "it"
+                ? "SCORRI PER ESPLORARE"
+                : locale === "fr"
+                ? "DÉFILER POUR EXPLORER"
+                : "SCROLL TO EXPLORE"}
             </span>
             <span className="font-mono text-[10px] tracking-[0.14em] uppercase text-[#E6C27A] tabular-nums">
               N={PARTICLE_COUNT}
@@ -380,17 +384,8 @@ export function SasaniumExperience() {
           }`}
         >
           <div className="max-w-lg text-right">
-            <p
-              className="font-mono text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.22em] sm:tracking-[0.28em] text-[#E6C27A] will-change-transform"
-              style={{
-                opacity: s3Eyebrow.opacity,
-                transform: `translate3d(0, ${s3Eyebrow.y.toFixed(2)}px, 0)`,
-              }}
-            >
-              {activeStop.number} · {activeStop.landmark.toUpperCase()}
-            </p>
             <h2
-              className="mt-2 text-2xl font-medium leading-[1.03] tracking-[-0.03em] text-[#f0f2f0] sm:text-5xl will-change-transform"
+              className="text-2xl font-medium leading-[1.03] tracking-[-0.03em] text-[#f0f2f0] sm:text-5xl will-change-transform"
               style={{
                 opacity: s3Title.opacity,
                 transform: `translate3d(0, ${s3Title.y.toFixed(2)}px, 0)`,
@@ -614,33 +609,12 @@ export function SasaniumExperience() {
             <p className="mt-3 sm:mt-4 text-xs sm:text-base leading-relaxed text-[#f0f2f0]/80">
               {contact.text}
             </p>
-            <div className="mt-5 sm:mt-6 flex flex-col items-center justify-center gap-3">
-              <ParticleLink
-                href={contact.handleUrl}
-                label={`${contact.handle} ↗`}
-                external
-                className="min-h-[44px] border border-[#E6C27A]/50 bg-[#0B1021]/85 px-6 py-2.5 font-mono text-xs uppercase tracking-[0.16em] text-[#f0f2f0] hover:border-[#E6C27A]"
-              />
-              <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#8b8f8c]">
-                {contact.socials.map((soc, idx) => (
-                  <span key={soc.label} className="inline-flex items-center gap-3">
-                    <a
-                      href={soc.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="hover:text-[#E6C27A] transition-colors"
-                    >
-                      {soc.label}
-                    </a>
-                    {idx < contact.socials.length - 1 && (
-                      <span aria-hidden="true" className="text-white/20">
-                        ·
-                      </span>
-                    )}
-                  </span>
-                ))}
-              </div>
-            </div>
+            <ContactTickerButtons
+              handleUrl={contact.handleUrl}
+              email={contact.email}
+              centered
+              className="mt-6 sm:mt-8"
+            />
           </div>
 
           <div className="absolute bottom-3 sm:bottom-4 left-4 right-4 sm:left-6 sm:right-6 flex flex-col sm:flex-row items-center justify-between gap-1 font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.16em] sm:tracking-[0.18em] text-[#8b8f8c] text-center sm:text-left">

@@ -18,7 +18,6 @@ export function SasaniumDisciplinesSection() {
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:gap-10">
           {stops.map((stop) => {
             const isTurquoise = stop.accent === "turquoise";
-            const labelText = `${stop.number} · ${stop.landmark.toUpperCase()}`;
 
             return (
               <article
@@ -27,25 +26,12 @@ export function SasaniumDisciplinesSection() {
               >
                 <div>
                   <SplitReveal
-                    as="p"
-                    scrollTrigger
-                    mode="fade"
-                    delay={0}
-                    ariaText={labelText}
-                    className={`font-mono text-[11px] font-medium uppercase tracking-[0.28em] ${
-                      isTurquoise ? "text-[#2a8c82]" : "text-[#E6C27A]"
-                    }`}
-                  >
-                    {labelText}
-                  </SplitReveal>
-
-                  <SplitReveal
                     as="h3"
                     scrollTrigger
                     mode="lines"
-                    delay={0.1}
+                    delay={0.05}
                     ariaText={stop.discipline}
-                    className="mt-2 text-3xl font-medium leading-[1.03] tracking-[-0.03em] text-[#F4F4F2] sm:text-4xl"
+                    className="text-3xl font-medium leading-[1.03] tracking-[-0.03em] text-[#F4F4F2] sm:text-4xl"
                   >
                     {stop.discipline}
                   </SplitReveal>
