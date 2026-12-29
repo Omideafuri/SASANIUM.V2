@@ -20,7 +20,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "SASANIUM | Art Director & Creative Technologist",
   description:
-    "Art director and creative technologist in İzmir creating commercial video campaigns, AI media pipelines, automation systems and mobile prototypes for clients worldwide.",
+    "Art director and creative technologist in Paris creating commercial video campaigns, AI media pipelines, automation systems and mobile prototypes for clients worldwide.",
 };
 
 export default function RootLayout({

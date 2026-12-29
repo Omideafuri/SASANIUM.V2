@@ -37,7 +37,7 @@ export const SASANIUM_CONTENT = {
     subtitle: "Design Manager · AI Media · Automation",
     statement:
       "I direct **cinematic commercial visuals**, build **AI-powered media pipelines**, and engineer practical **automation and mobile tools**, bridging high-contrast art direction with systems-level execution.",
-    location: "İzmir, Turkey. Working worldwide.",
+    location: "Paris, France. Working worldwide.",
     handle: "@sasanium",
     handleUrl: "https://instagram.com/sasanium",
   },
@@ -139,7 +139,7 @@ export const SASANIUM_CONTENT = {
     topBar: {
       pill: "SASANIUM",
       centerWordmark: "Selected Works · 2026",
-      location: "İzmir · Worldwide",
+      location: "Paris · Worldwide",
       cta: "Let's talk",
     },
     headlineLine1: "PROJECTS I'M",
@@ -246,7 +246,7 @@ export const SASANIUM_CONTENT = {
     copyright: "© 2026 SASANIUM",
   },
   extra: {
-    globeRingTop: "İZMİR, TURKEY · WORKING WORLDWIDE",
+    globeRingTop: "PARIS, FRANCE · WORKING WORLDWIDE",
     globeRingBottom: "AVAILABLE GLOBALLY · SASANIUM",
     stage4Kicker: "SOME SELECTED WORKS",
     stage5Headline: "And still building plenty more.",
@@ -268,7 +268,7 @@ export const SASANIUM_CONTENT_TR = {
     subtitle: "Tasarım Yöneticisi · Yapay Zeka Medya · Otomasyon",
     statement:
       "**Sinematik ticari görseller** yönetiyor, **yapay zeka destekli medya hatları** kuruyor ve pratik **otomasyon ile mobil araçlar** geliştiriyorum; yüksek kontrastlı sanat yönetimini sistem düzeyinde uygulamayla birleştiriyorum.",
-    location: "İzmir, Türkiye. Dünya çapında çalışıyor.",
+    location: "Paris, Fransa. Dünya çapında çalışıyor.",
     handle: "@sasanium",
     handleUrl: "https://instagram.com/sasanium",
   },
@@ -370,7 +370,7 @@ export const SASANIUM_CONTENT_TR = {
     topBar: {
       pill: "SASANIUM",
       centerWordmark: "Seçili İşler · 2026",
-      location: "İzmir · Dünya Çapında",
+      location: "Paris · Dünya Çapında",
       cta: "Konuşalım",
     },
     headlineLine1: "GURUR DUYDUĞUM",
@@ -477,7 +477,7 @@ export const SASANIUM_CONTENT_TR = {
     copyright: "© 2026 SASANIUM",
   },
   extra: {
-    globeRingTop: "İZMİR, TÜRKİYE · DÜNYA ÇAPINDA",
+    globeRingTop: "PARIS, FRANSA · DÜNYA ÇAPINDA",
     globeRingBottom: "KÜRESEL OLARAK UYGUN · SASANIUM",
     stage4Kicker: "SEÇİLİ İŞLERDEN BAZILARI",
     stage5Headline: "Ve daha nicelerini üretmeye devam.",
@@ -499,7 +499,7 @@ export const SASANIUM_CONTENT_IT = {
     subtitle: "Design Manager · AI Media · Automazione",
     statement:
       "Dirigo **immagini commerciali cinematografiche**, costruisco **pipeline media basate su AI** e progetto **automazioni e strumenti mobile** concreti, unendo direzione artistica ad alto contrasto ed esecuzione sistemica.",
-    location: "Smirne, Turchia. Operativo in tutto il mondo.",
+    location: "Parigi, Francia. Operativo in tutto il mondo.",
     handle: "@sasanium",
     handleUrl: "https://instagram.com/sasanium",
   },
@@ -601,7 +601,7 @@ export const SASANIUM_CONTENT_IT = {
     topBar: {
       pill: "SASANIUM",
       centerWordmark: "Opere Selezionate · 2026",
-      location: "Smirne · Nel mondo",
+      location: "Parigi · Nel mondo",
       cta: "Parliamone",
     },
     headlineLine1: "PROGETTI DI CUI",
@@ -708,7 +708,7 @@ export const SASANIUM_CONTENT_IT = {
     copyright: "© 2026 SASANIUM",
   },
   extra: {
-    globeRingTop: "SMIRNE, TURCHIA · NEL MONDO",
+    globeRingTop: "PARIGI, FRANCIA · NEL MONDO",
     globeRingBottom: "DISPONIBILE GLOBALMENTE · SASANIUM",
     stage4Kicker: "ALCUNE OPERE SELEZIONATE",
     stage5Headline: "E molto altro ancora in costruzione.",
@@ -730,7 +730,7 @@ export const SASANIUM_CONTENT_FR = {
     subtitle: "Design Manager · Médias IA · Automatisation",
     statement:
       "Je dirige des **visuels commerciaux cinématographiques**, conçois des **pipelines médias propulsés par l'IA** et développe des **outils d'automatisation et mobiles** concrets, reliant direction artistique contrastée et exécution système.",
-    location: "İzmir, Turquie. Projets à l'international.",
+    location: "Paris, France. Projets à l'international.",
     handle: "@sasanium",
     handleUrl: "https://instagram.com/sasanium",
   },
@@ -832,7 +832,7 @@ export const SASANIUM_CONTENT_FR = {
     topBar: {
       pill: "SASANIUM",
       centerWordmark: "Œuvres Choisies · 2026",
-      location: "İzmir · International",
+      location: "Paris · International",
       cta: "Discutons",
     },
     headlineLine1: "PROJETS DONT",
@@ -939,7 +939,7 @@ export const SASANIUM_CONTENT_FR = {
     copyright: "© 2026 SASANIUM",
   },
   extra: {
-    globeRingTop: "İZMİR, TURQUIE · PROJETS MONDIAUX",
+    globeRingTop: "PARIS, FRANCE · PROJETS MONDIAUX",
     globeRingBottom: "DISPONIBLE PARTOUT · SASANIUM",
     stage4Kicker: "QUELQUES ŒUVRES CHOISIES",
     stage5Headline: "Et bien d'autres projets en cours.",
